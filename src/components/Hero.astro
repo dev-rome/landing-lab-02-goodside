@@ -2,6 +2,7 @@
 import { Picture } from "astro:assets";
 import smile from "../assets/photos/smile.jpg";
 import { TREATMENTS_LINK } from "../data/site";
+import NextTimes from "./NextTimes.astro";
 ---
 
 <section class="container hero" aria-labelledby="hero-title">
@@ -28,6 +29,8 @@ import { TREATMENTS_LINK } from "../data/site";
       priority
     />
   </div>
+
+  <NextTimes class="times" />
 </section>
 
 <style>
@@ -96,6 +99,11 @@ import { TREATMENTS_LINK } from "../data/site";
     .photo img {
       position: absolute;
       inset: 0;
+    }
+
+    .times {
+      grid-column: 4 / span 5;
+      min-block-size: var(--tile-short);
     }
   }
 </style>
