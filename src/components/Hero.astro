@@ -1,6 +1,8 @@
 ---
 import { Picture } from "astro:assets";
+import chair from "../assets/photos/chair.jpg";
 import smile from "../assets/photos/smile.jpg";
+import { FIRST_VISIT } from "../data/prices";
 import { TREATMENTS_LINK } from "../data/site";
 import NextTimes from "./NextTimes.astro";
 ---
@@ -16,7 +18,7 @@ import NextTimes from "./NextTimes.astro";
     </div>
   </div>
 
-  <div class="photo">
+  <div class="photo smile">
     <Picture
       src={smile}
       alt="A young woman with curly hair, smiling widely"
@@ -30,7 +32,25 @@ import NextTimes from "./NextTimes.astro";
     />
   </div>
 
+  <div class="photo chair">
+    <Picture
+      src={chair}
+      alt=""
+      width={672}
+      height={504}
+      widths={[336, 504, 672]}
+      sizes="21rem"
+      formats={["avif", "webp"]}
+      fit="cover"
+    />
+  </div>
+
   <NextTimes class="times" />
+
+  <div class="tile price">
+    <p class="amount">{FIRST_VISIT.price}</p>
+    <p>First visit, {FIRST_VISIT.minutes} minutes. It comes off any treatment you choose.</p>
+  </div>
 </section>
 
 <style>
@@ -53,29 +73,54 @@ import NextTimes from "./NextTimes.astro";
     justify-content: space-between;
   }
 
-  p {
+  .intro-footer p {
     max-inline-size: var(--measure);
     color: var(--color-muted);
     font-size: var(--step-1);
   }
 
   .photo {
-    aspect-ratio: 6 / 5;
-    inline-size: 100%;
-    max-block-size: var(--tile-tall);
+    position: relative;
     overflow: clip;
     border-radius: var(--radius-tile);
   }
 
   .photo img {
+    position: absolute;
+    inset: 0;
     inline-size: 100%;
     block-size: 100%;
     object-fit: cover;
+  }
+
+  .smile {
+    aspect-ratio: 6 / 5;
+    inline-size: 100%;
+    max-block-size: var(--tile-tall);
+  }
+
+  .smile img {
     object-position: 44% 50%;
   }
 
-  .photo picture {
-    block-size: 100%;
+  .chair {
+    display: none;
+  }
+
+  .price {
+    display: grid;
+    gap: var(--space-5);
+    align-content: space-between;
+    background: var(--color-lime);
+    font-size: var(--step-1);
+    font-weight: var(--weight-medium);
+  }
+
+  .amount {
+    font-size: var(--step-5);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-none);
+    letter-spacing: var(--tracking-display);
   }
 
   @media (width >= 64rem) {
@@ -88,22 +133,24 @@ import NextTimes from "./NextTimes.astro";
       min-block-size: var(--tile-tall);
     }
 
-    .photo {
-      position: relative;
+    .smile {
       grid-column: span 5;
       aspect-ratio: auto;
       max-block-size: none;
     }
 
-    /* Taken out of flow so the headline tile sets the row height, not the photo. */
-    .photo img {
-      position: absolute;
-      inset: 0;
+    .chair {
+      display: block;
+      grid-column: span 3;
     }
 
     .times {
-      grid-column: 4 / span 5;
+      grid-column: span 5;
       min-block-size: var(--tile-short);
+    }
+
+    .price {
+      grid-column: span 4;
     }
   }
 </style>
