@@ -20,6 +20,7 @@
   --step-4: clamp(2.625rem, 2.0417rem + 2.5926vw, 4.375rem);
   --step-5: clamp(3.125rem, 2.4167rem + 3.1481vw, 5.25rem);
   --step-6: clamp(5.25rem, 4.5rem + 3.3333vw, 7.5rem);
+  --step-logo: 1.6875rem;
   --leading-none: 0.9;
   --leading-tight: 1;
   --leading-snug: 1.15;
@@ -45,6 +46,7 @@
   --gutter: clamp(0.75rem, 1.7vw, 1.5rem);
   --measure: 32ch;
   --target-min: 3rem;
+  --header-height: 5rem;
   --radius-chip: 0.875rem;
   --radius-card: 1.25rem;
   --radius-tile: 1.75rem;
