@@ -1,8 +1,9 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { VIEWPORT_HEIGHT } from "./breakpoints";
 
-const hero = (page: Page) => page.getByRole("region", { name: "Great teeth, without the dread." });
-const treatmentsButton = (page: Page) =>
+const hero = (page: Page): Locator =>
+  page.getByRole("region", { name: "Great teeth, without the dread." });
+const treatmentsButton = (page: Page): Locator =>
   hero(page).getByRole("link", { name: "What would you change?" });
 
 test.beforeEach(async ({ page }) => {
@@ -60,4 +61,47 @@ test.describe("photo", () => {
     expect(image.y).toBeGreaterThan(intro.y + intro.height);
     expect(image.width).toBeCloseTo(intro.width, 0);
   });
+});
+
+test("first visit tile shows the price and what it covers", async ({ page }) => {
+  const tile = page.locator(".price");
+  await expect(tile).toContainText("$90");
+  await expect(tile).toContainText(
+    "First visit, 45 minutes. It comes off any treatment you choose.",
+  );
+});
+
+const downloadedChair = (page: Page) =>
+  page.evaluate(() =>
+    performance.getEntriesByType("resource").some(({ name }) => name.includes("/chair.")),
+  );
+
+test.describe("chair photo on a phone", () => {
+  test.use({ viewport: { width: 360, height: VIEWPORT_HEIGHT } });
+
+  test("is hidden and never downloaded", async ({ page }) => {
+    await page.waitForLoadState("networkidle");
+    await expect(page.locator(".chair")).toBeHidden();
+    expect(await downloadedChair(page)).toBe(false);
+  });
+});
+
+test.describe("chair photo on desktop", () => {
+  test.use({ viewport: { width: 1440, height: VIEWPORT_HEIGHT } });
+
+  test("is shown", async ({ page }) => {
+    await expect(page.locator(".chair")).toBeVisible();
+    await expect.poll(() => downloadedChair(page)).toBe(true);
+  });
+});
+
+test("the three lower tiles line up in one row on desktop", async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: VIEWPORT_HEIGHT });
+  const boxes = await Promise.all(
+    [".chair", ".times", ".price"].map((tile) => page.locator(tile).boundingBox()),
+  );
+  for (const tile of boxes) {
+    expect(tile!.y).toBeCloseTo(boxes[0]!.y, 0);
+    expect(tile!.height).toBeCloseTo(boxes[0]!.height, 0);
+  }
 });
