@@ -153,4 +153,46 @@ import NextTimes from "./NextTimes.astro";
       grid-column: span 4;
     }
   }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .smile,
+    .chair,
+    .times,
+    .price {
+      animation-name: tile-rise;
+      animation-duration: var(--duration-enter);
+      animation-timing-function: var(--ease-glide);
+      animation-fill-mode: backwards;
+    }
+
+    .chair,
+    .times,
+    .price {
+      animation-name: tile-rise, tile-fade;
+    }
+
+    .chair {
+      animation-delay: var(--stagger);
+    }
+
+    .times {
+      animation-delay: calc(2 * var(--stagger));
+    }
+
+    .price {
+      animation-delay: calc(3 * var(--stagger));
+    }
+  }
+
+  @keyframes tile-rise {
+    from {
+      translate: 0 var(--space-6);
+    }
+  }
+
+  @keyframes tile-fade {
+    from {
+      opacity: 0;
+    }
+  }
 </style>
