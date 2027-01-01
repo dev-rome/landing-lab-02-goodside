@@ -98,11 +98,17 @@ a {
   margin-inline: auto;
 }
 
+.tile {
+  padding: var(--space-tile);
+  background: var(--color-surface);
+  border-radius: var(--radius-tile);
+}
+
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-block-size: var(--target-min);
+  min-block-size: var(--button-height);
   padding-inline: var(--space-5);
   background: var(--color-purple);
   color: var(--color-on-purple);
