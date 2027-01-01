@@ -1,0 +1,74 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { TIMES, formatDay, nextWeekday } from "../data/appointments";
+import { BOOK_LINK } from "../data/site";
+
+type Props = HTMLAttributes<"div">;
+
+const { class: className, ...attributes } = Astro.props;
+---
+
+<div class:list={["tile", "next-times", className]} {...attributes}>
+  <div>
+    <h2 id="next-day">{formatDay(nextWeekday(new Date()))}</h2>
+    <p>Next open times</p>
+  </div>
+  <ul aria-labelledby="next-day">
+    {TIMES.map((time) => (
+      <li>
+        <a href={BOOK_LINK}>{time}</a>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<script>
+  import { formatDay, nextWeekday } from "../data/appointments";
+
+  // The built page holds the date it was built on, so replace it with the visitor's.
+  const heading = document.querySelector("#next-day");
+  if (heading) heading.textContent = formatDay(nextWeekday(new Date()));
+</script>
+
+<style>
+  .next-times {
+    display: grid;
+    gap: var(--space-5);
+    align-content: space-between;
+  }
+
+  h2 {
+    font-size: var(--step-2);
+    line-height: var(--leading-snug);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  p {
+    color: var(--color-muted);
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: grid;
+    place-items: center;
+    min-block-size: var(--target-min);
+    background: var(--color-canvas);
+    border-radius: var(--radius-chip);
+    font-weight: var(--weight-semibold);
+    text-decoration: none;
+    transition: background-color var(--duration-fast) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    a:hover {
+      background: var(--color-line);
+    }
+  }
+</style>
