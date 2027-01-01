@@ -40,6 +40,12 @@ button {
   color: inherit;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  button {
+    cursor: pointer;
+  }
+}
+
 p,
 li {
   text-wrap: pretty;
@@ -90,6 +96,28 @@ a {
 .container {
   inline-size: min(100% - 2 * var(--gutter), var(--container-max));
   margin-inline: auto;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--target-min);
+  padding-inline: var(--space-5);
+  background: var(--color-purple);
+  color: var(--color-on-purple);
+  border: 0;
+  border-radius: var(--radius-pill);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    background: var(--color-purple-hover);
+  }
 }
 
 /* Safety net: components set their own reduced-motion end states; this catches anything missed. */
