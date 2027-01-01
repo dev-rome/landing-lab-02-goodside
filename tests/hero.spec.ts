@@ -5,6 +5,8 @@ const hero = (page: Page): Locator =>
   page.getByRole("region", { name: "Great teeth, without the dread." });
 const treatmentsButton = (page: Page): Locator =>
   hero(page).getByRole("link", { name: "What would you change?" });
+// Measured positions are only right once the load animation is out of the way.
+const settle = (page: Page) => page.emulateMedia({ reducedMotion: "reduce" });
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
@@ -46,6 +48,7 @@ test.describe("photo", () => {
   });
 
   test("sits beside the headline tile on desktop, at the same height", async ({ page }) => {
+    await settle(page);
     await page.setViewportSize({ width: 1024, height: VIEWPORT_HEIGHT });
     const intro = await box(page.locator(".intro"));
     const image = await box(photo(page));
@@ -55,6 +58,7 @@ test.describe("photo", () => {
   });
 
   test("sits below the headline tile on a phone, at the same width", async ({ page }) => {
+    await settle(page);
     await page.setViewportSize({ width: 360, height: VIEWPORT_HEIGHT });
     const intro = await box(page.locator(".intro"));
     const image = await box(photo(page));
@@ -96,6 +100,7 @@ test.describe("chair photo on desktop", () => {
 });
 
 test("the three lower tiles line up in one row on desktop", async ({ page }) => {
+  await settle(page);
   await page.setViewportSize({ width: 1024, height: VIEWPORT_HEIGHT });
   const boxes = await Promise.all(
     [".chair", ".times", ".price"].map((tile) => page.locator(tile).boundingBox()),
@@ -104,4 +109,37 @@ test("the three lower tiles line up in one row on desktop", async ({ page }) => 
     expect(tile!.y).toBeCloseTo(boxes[0]!.y, 0);
     expect(tile!.height).toBeCloseTo(boxes[0]!.height, 0);
   }
+});
+
+test.describe("load animation", () => {
+  const animation = (page: Page, tile: string) =>
+    page.locator(tile).evaluate((el) => getComputedStyle(el).animationName);
+
+  test("headline never waits and the smile never fades", async ({ page }) => {
+    expect(await animation(page, ".intro")).toBe("none");
+    expect(await animation(page, ".smile")).toBe("tile-rise");
+  });
+
+  test("finishes within two seconds", async ({ page }) => {
+    const longest = await page.evaluate(() => {
+      const seconds = (list: string) => list.split(",").map(parseFloat);
+      const ends = [...document.querySelectorAll(".hero > *")].map((tile) => {
+        const { animationDelay, animationDuration } = getComputedStyle(tile);
+        return Math.max(...seconds(animationDelay)) + Math.max(...seconds(animationDuration));
+      });
+      return Math.max(...ends);
+    });
+    expect(longest).toBeGreaterThan(0);
+    expect(longest).toBeLessThan(2);
+  });
+
+  test.describe("with reduced motion", () => {
+    test.use({ contextOptions: { reducedMotion: "reduce" } });
+
+    test("every tile is in place from the start", async ({ page }) => {
+      for (const tile of [".smile", ".chair", ".times", ".price"]) {
+        expect(await animation(page, tile)).toBe("none");
+      }
+    });
+  });
 });

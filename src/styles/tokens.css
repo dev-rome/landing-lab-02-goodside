@@ -59,7 +59,10 @@
   --focus-width: 3px;
   --focus-offset: 3px;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-glide: cubic-bezier(0.35, 0, 0.15, 1);
   --duration-fast: 160ms;
   --duration-base: 320ms;
   --duration-slow: 700ms;
+  --duration-enter: 1200ms;
+  --stagger: 140ms;
 }
