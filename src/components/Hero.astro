@@ -1,4 +1,6 @@
 ---
+import { Picture } from "astro:assets";
+import smile from "../assets/photos/smile.jpg";
 import { TREATMENTS_LINK } from "../data/site";
 ---
 
@@ -11,6 +13,20 @@ import { TREATMENTS_LINK } from "../data/site";
         What would you change?
       </a>
     </div>
+  </div>
+
+  <div class="photo">
+    <Picture
+      src={smile}
+      alt="A young woman with curly hair, smiling widely"
+      width={1080}
+      height={900}
+      widths={[360, 540, 720, 900, 1080]}
+      sizes="(min-width: 64rem) 36rem, 100vw"
+      formats={["avif", "webp"]}
+      fit="cover"
+      priority
+    />
   </div>
 </section>
 
@@ -40,6 +56,25 @@ import { TREATMENTS_LINK } from "../data/site";
     font-size: var(--step-1);
   }
 
+  .photo {
+    aspect-ratio: 6 / 5;
+    inline-size: 100%;
+    max-block-size: var(--tile-tall);
+    overflow: clip;
+    border-radius: var(--radius-tile);
+  }
+
+  .photo img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: 44% 50%;
+  }
+
+  .photo picture {
+    block-size: 100%;
+  }
+
   @media (width >= 64rem) {
     .hero {
       grid-template-columns: repeat(12, 1fr);
@@ -48,6 +83,19 @@ import { TREATMENTS_LINK } from "../data/site";
     .intro {
       grid-column: span 7;
       min-block-size: var(--tile-tall);
+    }
+
+    .photo {
+      position: relative;
+      grid-column: span 5;
+      aspect-ratio: auto;
+      max-block-size: none;
+    }
+
+    /* Taken out of flow so the headline tile sets the row height, not the photo. */
+    .photo img {
+      position: absolute;
+      inset: 0;
     }
   }
 </style>
